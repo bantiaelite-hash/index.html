@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YARGA MOTO | Bogandé 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --primary: #00f2ff; 
+            --secondary: #ff00c8; 
+            --bg-light: #0a0b14; 
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --accent: #00ff88; 
+            --neon-shadow: 0 0 15px rgba(0, 242, 255, 0.4);
+        }
+        
+        body { margin: 0; background: var(--bg-light); color: #e0e0e0; font-family: 'Poppins', sans-serif; overflow-x: hidden; }
+        header { background: rgba(10, 11, 20, 0.9); backdrop-filter: blur(15px); border-bottom: 2px solid var(--primary); position: sticky; top: 0; z-index: 1000; padding: 12px; box-shadow: var(--neon-shadow); }
+        .header-top { display: flex; justify-content: space-between; align-items: center; }
+        .logo-area h1 { margin: 0; font-family: 'Orbitron', sans-serif; color: #fff; font-size: 1.6em; letter-spacing: 2px; text-shadow: 0 0 10px var(--primary); }
+        .logo-area h5 { margin: 0; font-family: 'Orbitron', sans-serif; color: var(--primary); font-size: 0.55em; letter-spacing: 2px; }
+        .btn-top { background: rgba(0, 242, 255, 0.1); border: 1px solid var(--primary); color: var(--primary); padding: 8px 12px; border-radius: 10px; cursor: pointer; }
+        #notif-badge { position: absolute; top: -5px; right: -5px; background: var(--secondary); color: white; font-size: 10px; width: 18px; height: 18px; border-radius: 50%; display: none; align-items: center; justify-content: center; }
+        .search-zone { width: 100%; margin-top: 10px; }
+        #search-input { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid rgba(0, 242, 255, 0.3); background: rgba(255,255,255,0.05); color: #fff; outline: none; }
+        .full-panel { position: fixed; bottom: -100%; left: 0; width: 100%; height: 85vh; background: rgba(10, 11, 20, 0.98); backdrop-filter: blur(25px); z-index: 4000; transition: 0.5s; padding: 25px; box-sizing: border-box; border-top: 2px solid var(--primary); border-radius: 25px 25px 0 0; overflow-y: auto; }
+        .full-panel.open { bottom: 0; }
+        #side-menu { position: fixed; top: 0; right: -100%; width: 80%; height: 100%; background: #0a0b14; z-index: 2000; transition: 0.4s; padding: 25px; border-left: 2px solid var(--primary); }
+        #side-menu.open { right: 0; }
+        .close-menu { text-align: right; font-size: 1.5em; color: var(--secondary); cursor: pointer; }
+        .opt-btn { display: block; width: 100%; padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid transparent; color: #fff; text-align: left; margin-bottom: 10px; border-radius: 8px; font-family: 'Orbitron'; font-size: 0.8em; }
+        .opt-btn.active { border-color: var(--primary); background: rgba(0, 242, 255, 0.15); }
+        .main-terrain { padding: 15px; display: grid; grid-template-columns: 1fr 1fr; gap: 15px; padding-bottom: 100px; }
+        .piece-card { background: var(--card-bg); border-radius: 15px; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); }
+        .piece-img { width: 100%; height: 130px; object-fit: cover; }
+        .piece-name { padding: 8px; font-size: 0.7em; text-align: center; color: #fff; font-weight: bold; text-transform: uppercase; }
+        .piece-status { text-align: center; color: var(--accent); font-family: 'Orbitron'; font-size: 0.6em; padding-bottom: 10px; }
+        #admin-panel { display: none; background: #000; padding: 15px; border-radius: 15px; border: 2px dashed var(--secondary); margin: 15px; }
+        .admin-input { width: 100%; padding: 10px; margin-bottom: 8px; background: #111; border: 1px solid #333; color: #fff; border-radius: 8px; box-sizing: border-box; }
+        .fab-call { position: fixed; bottom: 20px; left: 20px; background: var(--primary); color: #000; width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5em; z-index: 3000; box-shadow: var(--neon-shadow); text-decoration: none; border: 2px solid #fff; }
+        .status-box { padding: 8px; border-radius: 8px; text-align: center; font-family: 'Orbitron'; font-size: 0.65em; margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.1); }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-top">
+        <button class="btn-top" id="loc-btn">🛰️</button>
+        <div class="logo-area"><h1>𝕭𝑨𝑵𝑻𝑰𝑨</h1><h5>𝔼.𝐂𝑶𝑴𝑴𝑬𝑹𝑪𝑬</h5></div>
+        <div style="display: flex; gap: 8px;">
+            <button class="btn-top" onclick="toggleNotif(true)" style="position:relative;">🔔 <span id="notif-badge"></span></button>
+            <button class="btn-top" onclick="toggleMenu(true)">☰</button>
+        </div>
+    </div>
+    <div class="search-zone"><input type="text" id="search-input" placeholder="Recherche dans le stock..." onkeyup="filtrer();"></div>
+</header>
+
+<a href="tel:+22674963087" class="fab-call">📞</a>
+
+<div id="admin-panel">
+    <h2 style="color:var(--secondary); font-family:'Orbitron'; font-size:0.8em;">🛠️ GESTION BOUTIQUE</h2>
+    <input type="text" id="add-nom" class="admin-input" placeholder="Nom de la pièce">
+    <input type="number" id="add-prix" class="admin-input" placeholder="Prix (caché aux clients)">
+    <select id="add-moto" class="admin-input">
+        <option value="SIRIUS">SIRIUS</option><option value="SANILI">SANILI</option>
+        <option value="SANYA">SANYA</option><option value="HAOJUE">HAOJUE</option>
+        <option value="WINNER">WINNER X</option><option value="AUTRES">AUTRES</option>
+    </select>
+    <input type="text" id="add-img-url" class="admin-input" placeholder="URL Image">
+    <button onclick="uploadProduct()" id="btn-pub" style="width:100%; background:var(--primary); padding:12px; border:none; border-radius:8px; font-weight:bold; margin-bottom:15px;">AJOUTER AU STOCK</button>
+
+    <h2 style="color:var(--accent); font-family:'Orbitron'; font-size:0.8em;">📢 PUBLIER ANNONCE / ARRIVAGE</h2>
+    <textarea id="notif-text" class="admin-input" placeholder="Ex: Nouveaux moteurs Sirius dispos !"></textarea>
+    <button onclick="updateAnnonce()" style="width:100%; background:var(--accent); padding:10px; border:none; border-radius:8px; font-weight:bold;">DIFFUSER L'ANNONCE</button>
+    
+    <div id="admin-delete-list" style="margin-top:15px; max-height:150px; overflow-y:auto; border-top:1px solid #333; padding-top:10px;"></div>
+</div>
+
+<div id="panel-loc" class="full-panel">
+    <div class="close-menu" onclick="toggleLoc(false)">✕</div>
+    <h2 style="color:var(--primary); font-family: 'Orbitron'; font-size:1.1em;">𝔹𝕆𝔾𝔸ℕ𝔻𝔼, Burkina Faso</h2>
+    <div style="border-radius:15px; overflow:hidden; border:1px solid var(--primary); height: 280px; margin-bottom:15px;">
+        <iframe width="100%" height="100%" src="https://maps.google.com/maps?q=Bogand%C3%A9,Burkina%20Faso&t=k&z=15&ie=UTF8&iwloc=&output=embed" frameborder="0" style="filter: grayscale(1) invert(90%) contrast(1.2);"></iframe>
+    </div>
+    <div style="font-size:0.9em;">📍 YARGA MOTO : Secteur de Bogandé<br>📞 +226 74 96 30 87</div>
+</div>
+
+<div id="panel-notif" class="full-panel">
+    <div class="close-menu" onclick="toggleNotif(false)">✕</div>
+    <h2 style="color:var(--secondary); font-family: 'Orbitron'; font-size:1.1em;">🛰️ DERNIÈRES INFOS</h2>
+    <div id="msg-client" style="padding:20px; border-left:4px solid var(--secondary); background:rgba(255,0,200,0.05); border-radius:10px; white-space: pre-wrap;">Aucun message urgent.</div>
+</div>
+
+<div id="side-menu">
+    <div class="close-menu" onclick="toggleMenu(false)">✕</div>
+    <div id="shop-status" class="status-box">CHARGEMENT...</div>
+    <button class="opt-btn active m-btn" onclick="setM('SIRIUS', this)">SIRIUS</button>
+    <button class="opt-btn m-btn" onclick="setM('SANILI', this)">SANILI</button>
+    <button class="opt-btn m-btn" onclick="setM('SANYA', this)">SANYA</button>
+    <button class="opt-btn m-btn" onclick="setM('HAOJUE', this)">HAOJUE</button>
+    <button class="opt-btn m-btn" onclick="setM('WINNER', this)">WINNER</button>
+    <button class="opt-btn m-btn" onclick="setM('AUTRES', this)">AUTRES</button>
+</div>
+
+<div class="main-terrain" id="product-list"></div>
+
+<div id="modal-detail" onclick="this.style.display='none'" style="position:fixed; inset:0; background:rgba(0,0,0,0.9); z-index:5000; display:none; align-items:center; justify-content:center;">
+    <div class="modal-box" onclick="event.stopPropagation()" style="background: #111; border: 1px solid var(--primary); border-radius: 20px; padding: 20px; width: 85%; max-width:380px; text-align:center;">
+        <img id="m-img" style="width:100%; border-radius:15px; height:220px; object-fit:cover;">
+        <h3 id="m-title" style="margin-top:15px; font-family: 'Orbitron'; color: #fff; font-size:1em;"></h3>
+        <div id="m-price" style="font-size: 1.1em; color: var(--accent); font-family: 'Orbitron'; margin-bottom:20px;">PRIX SUR DEMANDE</div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+            <a id="m-wa" style="background:#25d366; color:#fff; padding:12px; border-radius:10px; text-decoration:none; font-weight:bold; font-size:0.8em;">WHATSAPP</a>
+            <a id="m-tel" style="background:var(--primary); color:#000; padding:12px; border-radius:10px; text-decoration:none; font-weight:bold; font-size:0.8em;">APPELER</a>
+        </div>
+    </div>
+</div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getFirestore, collection, addDoc, query, orderBy, onSnapshot, serverTimestamp, deleteDoc, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyCrDehL-WzJP0jrw-i6iOTIXMNl9nrXOMI",
+        authDomain: "bantiaapp.firebaseapp.com",
+        projectId: "bantiaapp",
+        storageBucket: "bantiaapp.firebasestorage.app",
+        appId: "1:1017776145922:web:baa915ce6bf6196fc9c91b"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    let allP = [], selM = 'SIRIUS', pressTimer;
+
+    function checkStatus() {
+        const h = new Date().getHours();
+        const b = document.getElementById('shop-status');
+        if(h >= 8 && h < 18) { b.innerHTML = "Boutique : <span style='color:var(--accent)'>OUVERT</span>"; b.style.borderColor = "var(--accent)"; }
+        else { b.innerHTML = "Boutique : <span style='color:var(--secondary)'>FERMÉ ( OUVRE A 08H)</span>"; b.style.borderColor = "var(--secondary)"; }
+    }
+    checkStatus();
+
+    const locBtn = document.getElementById('loc-btn');
+    locBtn.addEventListener('touchstart', () => { pressTimer = setTimeout(() => { if(prompt("CODE?") === "654091") document.getElementById('admin-panel').style.display='block'; }, 3000); });
+    locBtn.addEventListener('touchend', () => { clearTimeout(pressTimer); if(document.getElementById('admin-panel').style.display !== 'block') toggleLoc(true); });
+
+    window.uploadProduct = async () => {
+        const n = document.getElementById('add-nom').value, p = document.getElementById('add-prix').value, m = document.getElementById('add-moto').value, i = document.getElementById('add-img-url').value;
+        if(!n || !p || !i) return alert("Remplis tout !");
+        await addDoc(collection(db, "yarga_v5"), { nom: n, prix: p, moto: m, img: i, timestamp: serverTimestamp() });
+        alert("Stock mis à jour !"); location.reload();
+    };
+
+    window.updateAnnonce = async () => {
+        const t = document.getElementById('notif-text').value;
+        if(!t) return;
+        await setDoc(doc(db, "yarga_info", "annonce"), { texte: t, active: true });
+        alert("Annonce diffusée !");
+    };
+
+    onSnapshot(query(collection(db, "yarga_v5"), orderBy("timestamp", "desc")), (s) => {
+        allP = []; const dl = document.getElementById('admin-delete-list'); dl.innerHTML = "";
+        s.forEach(d => { const data = {id: d.id, ...d.data()}; allP.push(data); dl.innerHTML += `<div style='font-size:0.7em; margin-bottom:5px;'>${data.nom} <button onclick="deleteItem('${d.id}')" style='color:red; background:none; border:none;'>[X]</button></div>`; });
+        afficher();
+    });
+
+    onSnapshot(doc(db, "yarga_info", "annonce"), (d) => {
+        const b = document.getElementById('notif-badge');
+        if(d.exists() && d.data().active) { document.getElementById('msg-client').innerText = d.data().texte; b.style.display = "flex"; b.innerText = "!"; }
+    });
+
+    window.deleteItem = async (id) => { if(confirm("Supprimer?")) await deleteDoc(doc(db, "yarga_v5", id)); };
+
+    window.filtrer = () => afficher();
+    window.afficher = () => {
+        const div = document.getElementById('product-list'), s = document.getElementById('search-input').value.toLowerCase();
+        div.innerHTML = "";
+        allP.filter(p => p.moto === selM && p.nom.toLowerCase().includes(s)).forEach(p => {
+            div.innerHTML += `<div class="piece-card" onclick="ouvrirD('${p.nom}','${p.img}')">
+                <img src="${p.img}" class="piece-img" onerror="this.src='https://via.placeholder.com/150?text=PIECE'">
+                <div class="piece-name">${p.nom}</div>
+                <div class="piece-status">DISPONIBLE ✓ </div>
+            </div>`;
+        });
+    };
+
+    window.ouvrirD = (n, i) => {
+        document.getElementById('m-title').innerText = n;
+        document.getElementById('m-img').src = i;
+        document.getElementById('m-wa').href = "https://wa.me/22674963087?text=Bonjour, je voudrais connaître le prix de la pièce : " + n;
+        document.getElementById('m-tel').href = "tel:+22674963087";
+        document.getElementById('modal-detail').style.display = 'flex';
+    };
+
+    window.toggleMenu = (o) => document.getElementById('side-menu').classList.toggle('open', o);
+    window.toggleLoc = (o) => document.getElementById('panel-loc').classList.toggle('open', o);
+    window.toggleNotif = (o) => { document.getElementById('panel-notif').classList.toggle('open', o); document.getElementById('notif-badge').style.display="none"; };
+    window.setM = (m, b) => { selM = m; document.querySelectorAll('.m-btn').forEach(x => x.classList.remove('active')); b.classList.add('active'); toggleMenu(false); afficher(); };
+</script>
+</body>
+</html>
